@@ -1,0 +1,8 @@
+.env
+seen_listings.json
+kolesa_monitor.log
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/

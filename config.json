@@ -1,0 +1,26 @@
+{
+  "filters": [
+    {
+      "name": "Toyota Camry до 15 млн",
+      "make": "toyota",
+      "model": "camry",
+      "year_from": 2018,
+      "year_to": 2024,
+      "price_from": 0,
+      "price_to": 15000000,
+      "city": "",
+      "enabled": true
+    },
+    {
+      "name": "BMW 5 серии",
+      "make": "bmw",
+      "model": "5-series",
+      "year_from": 2015,
+      "year_to": 2024,
+      "price_from": 5000000,
+      "price_to": 25000000,
+      "city": "almaty",
+      "enabled": false
+    }
+  ]
+}
