@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kolesa.kz Monitor</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="app">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="logo">
+      <span class="logo-icon">🚗</span>
+      <span class="logo-text">Kolesa Monitor</span>
+    </div>
+    <nav class="nav">
+      <button class="nav-item active" data-tab="dashboard">
+        <svg viewBox="0 0 24 24"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
+        Дашборд
+      </button>
+      <button class="nav-item" data-tab="filters">
+        <svg viewBox="0 0 24 24"><path d="M4.25 5.61C6.27 8.2 10 13 10 13v6c0 .55.45 1 1 1h2c.55 0 1-.45 1-1v-6s3.72-4.8 5.74-7.39A.998.998 0 0 0 18.95 4H5.04a1 1 0 0 0-.79 1.61z"/></svg>
+        Фильтры
+      </button>
+      <button class="nav-item" data-tab="listings">
+        <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+        Объявления
+      </button>
+      <button class="nav-item" data-tab="settings">
+        <svg viewBox="0 0 24 24"><path d="M19.14,12.94c0.04-0.3,0.06-0.61,0.06-0.94c0-0.32-0.02-0.64-0.07-0.94l2.03-1.58c0.18-0.14,0.23-0.41,0.12-0.61 l-1.92-3.32c-0.12-0.22-0.37-0.29-0.59-0.22l-2.39,0.96c-0.5-0.38-1.03-0.7-1.62-0.94L14.4,2.81c-0.04-0.24-0.24-0.41-0.48-0.41 h-3.84c-0.24,0-0.43,0.17-0.47,0.41L9.25,5.35C8.66,5.59,8.12,5.92,7.63,6.29L5.24,5.33c-0.22-0.08-0.47,0-0.59,0.22L2.74,8.87 C2.62,9.08,2.66,9.34,2.86,9.48l2.03,1.58C4.84,11.36,4.8,11.69,4.8,12s0.02,0.64,0.07,0.94l-2.03,1.58 c-0.18,0.14-0.23,0.41-0.12,0.61l1.92,3.32c0.12,0.22,0.37,0.29,0.59,0.22l2.39-0.96c0.5,0.38,1.03,0.7,1.62,0.94l0.36,2.54 c0.05,0.24,0.24,0.41,0.48,0.41h3.84c0.24,0,0.44-0.17,0.47-0.41l0.36-2.54c0.59-0.24,1.13-0.56,1.62-0.94l2.39,0.96 c0.22,0.08,0.47,0,0.59-0.22l1.92-3.32c0.12-0.22,0.07-0.47-0.12-0.61L19.14,12.94z M12,15.6c-1.98,0-3.6-1.62-3.6-3.6 s1.62-3.6,3.6-3.6s3.6,1.62,3.6,3.6S13.98,15.6,12,15.6z"/></svg>
+        Настройки
+      </button>
+    </nav>
+    <div class="monitor-control">
+      <div class="status-dot" id="statusDot"></div>
+      <span id="statusText">Остановлен</span>
+      <button class="btn-toggle" id="toggleBtn">Запустить</button>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+
+    <!-- Dashboard -->
+    <div class="tab-content active" id="tab-dashboard">
+      <div class="page-header">
+        <h1>Дашборд</h1>
+        <button class="btn btn-secondary" id="manualCheckBtn">
+          <svg viewBox="0 0 24 24"><path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
+          Проверить сейчас
+        </button>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon blue">🔍</div>
+          <div class="stat-info">
+            <span class="stat-value" id="statFilters">0</span>
+            <span class="stat-label">Активных фильтров</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon green">📋</div>
+          <div class="stat-info">
+            <span class="stat-value" id="statListings">0</span>
+            <span class="stat-label">Найдено объявлений</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon orange">⏱</div>
+          <div class="stat-info">
+            <span class="stat-value" id="statInterval">5 мин</span>
+            <span class="stat-label">Интервал проверки</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon purple">🤖</div>
+          <div class="stat-info">
+            <span class="stat-value" id="statBot">—</span>
+            <span class="stat-label">Telegram бот</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header">
+          <h2>Лог активности</h2>
+          <span class="badge" id="logCount">0</span>
+        </div>
+        <div class="log-box" id="logBox">
+          <div class="log-empty">Пока нет активности. Запустите мониторинг.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="tab-content" id="tab-filters">
+      <div class="page-header">
+        <h1>Фильтры</h1>
+        <button class="btn btn-primary" id="addFilterBtn">
+          <svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+          Добавить фильтр
+        </button>
+      </div>
+      <div class="filters-list" id="filtersList"></div>
+    </div>
+
+    <!-- Listings -->
+    <div class="tab-content" id="tab-listings">
+      <div class="page-header">
+        <h1>Найденные объявления</h1>
+        <button class="btn btn-secondary" id="clearListingsBtn">
+          <svg viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+          Очистить
+        </button>
+      </div>
+      <div class="listings-grid" id="listingsGrid">
+        <div class="empty-state">
+          <div class="empty-icon">🚗</div>
+          <p>Объявлений пока нет.<br>Запустите мониторинг и дождитесь новых.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Settings -->
+    <div class="tab-content" id="tab-settings">
+      <div class="page-header">
+        <h1>Настройки</h1>
+      </div>
+      <div class="settings-form">
+        <div class="form-section">
+          <h2>Telegram</h2>
+          <p class="form-hint">Получите токен у <a href="https://t.me/BotFather" target="_blank">@BotFather</a>, chat_id у <a href="https://t.me/userinfobot" target="_blank">@userinfobot</a></p>
+          <div class="form-group">
+            <label>Bot Token</label>
+            <input type="text" id="settingToken" placeholder="1234567890:AAAA...">
+          </div>
+          <div class="form-group">
+            <label>Chat ID</label>
+            <input type="text" id="settingChatId" placeholder="123456789">
+          </div>
+        </div>
+        <div class="form-section">
+          <h2>Мониторинг</h2>
+          <div class="form-group">
+            <label>Интервал проверки (минут)</label>
+            <input type="number" id="settingInterval" min="1" max="60" value="5">
+          </div>
+        </div>
+        <button class="btn btn-primary" id="saveSettingsBtn">Сохранить настройки</button>
+        <div class="save-msg" id="saveMsg"></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Filter Modal -->
+<div class="modal-overlay" id="filterModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="modalTitle">Новый фильтр</h2>
+      <button class="modal-close" id="modalClose">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="editIndex" value="-1">
+      <div class="form-row">
+        <div class="form-group full">
+          <label>Название фильтра *</label>
+          <input type="text" id="fName" placeholder="Например: Toyota Camry до 15 млн">
+        </div>
+      </div>
+      <div class="form-row two">
+        <div class="form-group">
+          <label>Марка</label>
+          <input type="text" id="fMake" placeholder="toyota, bmw, mercedes...">
+        </div>
+        <div class="form-group">
+          <label>Модель</label>
+          <input type="text" id="fModel" placeholder="camry, 5-series...">
+        </div>
+      </div>
+      <div class="form-row two">
+        <div class="form-group">
+          <label>Год от</label>
+          <input type="number" id="fYearFrom" placeholder="2015" min="1990" max="2030">
+        </div>
+        <div class="form-group">
+          <label>Год до</label>
+          <input type="number" id="fYearTo" placeholder="2024" min="1990" max="2030">
+        </div>
+      </div>
+      <div class="form-row two">
+        <div class="form-group">
+          <label>Цена от (тенге)</label>
+          <input type="number" id="fPriceFrom" placeholder="0">
+        </div>
+        <div class="form-group">
+          <label>Цена до (тенге)</label>
+          <input type="number" id="fPriceTo" placeholder="15000000">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Город</label>
+          <select id="fCity">
+            <option value="">Весь Казахстан</option>
+            <option value="almaty">Алматы</option>
+            <option value="astana">Астана</option>
+            <option value="shymkent">Шымкент</option>
+            <option value="karaganda">Караганда</option>
+            <option value="aktobe">Актобе</option>
+            <option value="taraz">Тараз</option>
+            <option value="pavlodar">Павлодар</option>
+            <option value="oskemen">Өскемен</option>
+            <option value="semey">Семей</option>
+            <option value="atyrau">Атырау</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <label class="toggle-label">
+          <input type="checkbox" id="fEnabled" checked>
+          <span class="toggle"></span>
+          Фильтр активен
+        </label>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <div class="preview-url" id="previewUrl"></div>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="cancelModal">Отмена</button>
+        <button class="btn btn-primary" id="saveFilter">Сохранить</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
